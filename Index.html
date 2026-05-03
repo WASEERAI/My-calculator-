@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Advanced Web Calculator</title>
+    <style>
+        :root {
+            --bg: #121212;
+            --card: #1e1e1e;
+            --text: #ffffff;
+            --primary: #bb86fc;
+            --secondary: #03dac6;
+            --error: #cf6679;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--bg);
+            color: var(--text);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            min-height: 100vh;
+            margin: 0;
+            padding: 20px;
+        }
+
+        .ad-unit {
+            width: 100%;
+            max-width: 400px;
+            height: 60px;
+            background: #2c2c2c;
+            margin: 15px 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.8rem;
+            color: #666;
+            border-radius: 8px;
+        }
+
+        .calculator {
+            background-color: var(--card);
+            padding: 20px;
+            border-radius: 24px;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.4);
+            width: 340px;
+        }
+
+        #display {
+            width: 100%;
+            height: 80px;
+            font-size: 2.5rem;
+            text-align: right;
+            margin-bottom: 20px;
+            padding: 10px;
+            box-sizing: border-box;
+            border: none;
+            background: transparent;
+            color: var(--primary);
+            outline: none;
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 10px;
+        }
+
+        button {
+            height: 65px;
+            font-size: 1.2rem;
+            border: none;
+            border-radius: 16px;
+            cursor: pointer;
+            background: #333;
+            color: white;
+            transition: all 0.2s;
+        }
+
+        button:hover { background: #444; }
+        button:active { transform: translateY(2px); }
+
+        .btn-sci { color: var(--secondary); font-weight: bold; }
+        .btn-op { color: var(--primary); font-weight: bold; }
+        .btn-eq { background: var(--primary); color: #000; font-weight: bold; }
+        .btn-clear { color: var(--error); }
+
+    </style>
+</head>
+<body>
+
+    <div class="ad-unit">AdSense Space (Top)</div>
+
+    <div class="calculator">
+        <input type="text" id="display" placeholder="0" readonly>
+        <div class="grid">
+            <!-- Row 1 -->
+            <button class="btn-clear" onclick="clearDisplay()">AC</button>
+            <button class="btn-sci" onclick="appendToDisplay('**')">^</button>
+            <button class="btn-sci" onclick="calculateRoot()">√</button>
+            <button class="btn-op" onclick="appendToDisplay('/')">÷</button>
+            
+            <!-- Row 2 -->
+            <button onclick="appendToDisplay('7')">7</button>
+            <button onclick="appendToDisplay('8')">8</button>
+            <button onclick="appendToDisplay('9')">9</button>
+            <button class="btn-op" onclick="appendToDisplay('*')">×</button>
+            
+            <!-- Row 3 -->
+            <button onclick="appendToDisplay('4')">4</button>
+            <button onclick="appendToDisplay('5')">5</button>
+            <button onclick="appendToDisplay('6')">6</button>
+            <button class="btn-op" onclick="appendToDisplay('-')">-</button>
+            
+            <!-- Row 4 -->
+            <button onclick="appendToDisplay('1')">1</button>
+            <button onclick="appendToDisplay('2')">2</button>
+            <button onclick="appendToDisplay('3')">3</button>
+            <button class="btn-op" onclick="appendToDisplay('+')">+</button>
+            
+            <!-- Row 5 -->
+            <button onclick="appendToDisplay('0')">0</button>
+            <button onclick="appendToDisplay('.')">.</button>
+            <button class="btn-sci" onclick="calculatePercent()">%</button>
+            <button class="btn-eq" onclick="calculate()">=</button>
+        </div>
+    </div>
+
+    <div class="ad-unit">AdSense Space (Bottom)</div>
+
+    <script>
+        const display = document.getElementById('display');
+
+        function appendToDisplay(val) {
+            display.value += val;
+        }
+
+        function clearDisplay() {
+            display.value = '';
+        }
+
+        function calculate() {
+            try {
+                // Evaluates the string as math
+                display.value = eval(display.value);
+            } catch (e) {
+                display.value = "Error";
+            }
+        }
+
+        function calculateRoot() {
+            display.value = Math.sqrt(eval(display.value));
+        }
+
+        function calculatePercent() {
+            display.value = eval(display.value) / 100;
+        }
+    </script>
+</body>
+</html>
+<h2>How to Use This Advanced Calculator</h2>
+<p>This tool helps you calculate basic math, square roots, and percentages easily. To calculate a percentage, enter the number and tap the % button. For square roots, enter the number first then tap the √ button.</p>
